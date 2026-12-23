@@ -1,0 +1,2819 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Happy Merry Christmas - Computer Soft Skills (Sunheng)</title>
+
+  <!-- Google Fonts with safe system fallbacks -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700;800&display=swap"
+
+    rel="stylesheet"
+
+  />
+
+  <style>
+
+    /* ============================================================
+
+       1. BASE RESET & FULL-VIEWPORT TWILIGHT WINTER SCENE
+
+       ============================================================ */
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      -webkit-tap-highlight-color: transparent;
+
+    }
+
+
+
+    html,
+
+    body {
+
+      width: 100%;
+
+      height: 100%;
+
+      overflow: hidden;
+
+      background-color: #030712;
+
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      color: #f8fafc;
+
+      user-select: none;
+
+      -webkit-user-select: none;
+
+    }
+
+
+
+    .scene {
+
+      position: relative;
+
+      width: 100%;
+
+      height: 100vh;
+
+      height: 100dvh;
+
+      overflow: hidden;
+
+      background: radial-gradient(ellipse 130% 85% at 50% 0%, #172e59 0%, #09152d 50%, #030712 100%);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+    }
+
+
+
+    /* Subtle CSS-animated Aurora Borealis Glow */
+
+    .aurora {
+
+      position: absolute;
+
+      inset: -12% -18% 36% -18%;
+
+      background:
+
+        radial-gradient(ellipse 58% 42% at 24% 34%, rgba(16, 185, 129, 0.17), transparent 70%),
+
+        radial-gradient(ellipse 52% 38% at 74% 26%, rgba(56, 189, 248, 0.15), transparent 70%),
+
+        radial-gradient(ellipse 46% 32% at 50% 18%, rgba(168, 85, 247, 0.1), transparent 70%);
+
+      filter: blur(28px);
+
+      will-change: transform, opacity;
+
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+
+      pointer-events: none;
+
+      z-index: 1;
+
+    }
+
+
+
+    @keyframes auroraDrift {
+
+      0% { transform: translate3d(-2.5%, 0, 0) scale(1); opacity: 0.72; }
+
+      50% { transform: translate3d(2.5%, -1.8%, 0) scale(1.05); opacity: 0.96; }
+
+      100% { transform: translate3d(-1%, 1.5%, 0) scale(0.99); opacity: 0.78; }
+
+    }
+
+
+
+    /* Twinkling Background Stars */
+
+    .stars-layer {
+
+      position: absolute;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      z-index: 2;
+
+    }
+
+
+
+    .star-bg {
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      background: #ffffff;
+
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+
+      will-change: opacity, transform;
+
+      animation: twinkleStar var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+
+    }
+
+
+
+    @keyframes twinkleStar {
+
+      0%, 100% { opacity: 0.25; transform: scale3d(0.75, 0.75, 1); }
+
+      50% { opacity: 1; transform: scale3d(1.2, 1.2, 1); }
+
+    }
+
+
+
+    /* Soft Glowing Crescent Moon */
+
+    .moon {
+
+      position: absolute;
+
+      top: clamp(18px, 4vh, 46px);
+
+      right: clamp(18px, 5vw, 68px);
+
+      width: clamp(46px, 7.2vw, 80px);
+
+      height: clamp(46px, 7.2vw, 80px);
+
+      border-radius: 50%;
+
+      box-shadow:
+
+        inset -15px -9px 0 0 #fef9c3,
+
+        0 0 28px rgba(254, 240, 138, 0.44),
+
+        0 0 70px rgba(253, 224, 71, 0.16);
+
+      transform: rotate(-18deg);
+
+      pointer-events: none;
+
+      z-index: 3;
+
+      animation: moonGlow 6s ease-in-out infinite alternate;
+
+    }
+
+
+
+    @keyframes moonGlow {
+
+      from { filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.35)); }
+
+      to { filter: drop-shadow(0 0 22px rgba(254, 240, 138, 0.62)); }
+
+    }
+
+
+
+    /* Background Snowfall Canvas (behind hills & tree) */
+
+    #snowBackCanvas {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 4;
+
+    }
+
+
+
+    /* Layered Snowy Hills & Distant Pines */
+
+    .horizon-bg {
+
+      position: absolute;
+
+      bottom: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 36vh;
+
+      pointer-events: none;
+
+      z-index: 6;
+
+    }
+
+
+
+    /* Foreground Snowfall & Gift Snow Fountain Canvas (in front of tree & gifts) */
+
+    #snowFrontCanvas {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 25;
+
+    }
+
+
+
+    /* ============================================================
+
+       2. STYLISH GLOWING HEADER
+
+       ============================================================ */
+
+    .header-wrap {
+
+      position: relative;
+
+      z-index: 20;
+
+      text-align: center;
+
+      padding: clamp(10px, 2.2vh, 22px) 16px 0;
+
+      width: 100%;
+
+      pointer-events: none;
+
+      flex: 0 0 auto;
+
+    }
+
+
+
+    .headline {
+
+      font-family: 'Great Vibes', Georgia, cursive;
+
+      font-weight: 400;
+
+      font-size: clamp(2.45rem, 6.4vw, 4.6rem);
+
+      letter-spacing: 0.03em;
+
+      line-height: 1.06;
+
+      color: #fffef5;
+
+      text-shadow:
+
+        0 0 10px rgba(255, 255, 255, 0.92),
+
+        0 0 24px rgba(253, 224, 71, 0.8),
+
+        0 0 46px rgba(245, 158, 11, 0.52),
+
+        0 4px 12px rgba(0, 0, 0, 0.65);
+
+      will-change: opacity, filter;
+
+      animation: headlineAura 3.5s ease-in-out infinite alternate;
+
+    }
+
+
+
+    @keyframes headlineAura {
+
+      0% {
+
+        opacity: 0.94;
+
+        filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.45));
+
+      }
+
+      100% {
+
+        opacity: 1;
+
+        filter: drop-shadow(0 0 24px rgba(254, 240, 138, 0.88))
+
+                drop-shadow(0 0 40px rgba(245, 158, 11, 0.48));
+
+      }
+
+    }
+
+
+
+    .sub-greeting {
+
+      font-size: clamp(0.7rem, 1.45vw, 0.9rem);
+
+      font-weight: 400;
+
+      color: rgba(254, 240, 138, 0.9);
+
+      letter-spacing: 0.04em;
+
+      margin-top: 2px;
+
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+
+    }
+
+
+
+    /* ============================================================
+
+       3. CENTERED RESPONSIVE SVG CHRISTMAS TREE
+
+       ============================================================ */
+
+    .tree-stage {
+
+      position: relative;
+
+      z-index: 15;
+
+      flex: 1 1 auto;
+
+      width: 100%;
+
+      max-width: 660px;
+
+      min-height: 0;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 0 10px;
+
+    }
+
+
+
+    .tree-svg-wrap {
+
+      position: relative;
+
+      width: min(92vw, 520px);
+
+      height: 100%;
+
+      max-height: 62vh;
+
+      display: flex;
+
+      align-items: flex-end;
+
+      justify-content: center;
+
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.52));
+
+    }
+
+
+
+    .tree-svg-wrap svg {
+
+      width: 100%;
+
+      height: 100%;
+
+      max-height: 100%;
+
+      overflow: visible;
+
+    }
+
+
+
+    /* Soft warm aura underneath tree */
+
+    .tree-ground-glow {
+
+      position: absolute;
+
+      bottom: 8%;
+
+      left: 50%;
+
+      transform: translate3d(-50%, 0, 0);
+
+      width: 82%;
+
+      height: 18%;
+
+      border-radius: 50%;
+
+      background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.25), rgba(249, 115, 22, 0.12) 48%, transparent 75%);
+
+      filter: blur(14px);
+
+      pointer-events: none;
+
+      animation: basePulse 4s ease-in-out infinite alternate;
+
+    }
+
+
+
+    @keyframes basePulse {
+
+      from { opacity: 0.65; transform: translate3d(-50%, 0, 0) scale(0.95); }
+
+      to { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1.05); }
+
+    }
+
+
+
+    /* Branch swaying (ONLY on foliage groups, never on star or gifts) */
+
+    .branch-tier-inner {
+
+      transform-box: fill-box;
+
+      transform-origin: 50% 0%;
+
+      will-change: transform;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .tier-1 { animation: swayA 4.6s ease-in-out infinite; }
+
+    .tier-2 { animation: swayB 4.1s ease-in-out infinite 0.25s; }
+
+    .tier-3 { animation: swayA 3.6s ease-in-out infinite 0.5s; }
+
+    .tier-4 { animation: swayB 3.2s ease-in-out infinite 0.15s; }
+
+    .tier-5 { animation: swayA 2.8s ease-in-out infinite 0.4s; }
+
+
+
+    @keyframes swayA {
+
+      0%, 100% { transform: rotate(-1deg); }
+
+      50% { transform: rotate(1.1deg); }
+
+    }
+
+
+
+    @keyframes swayB {
+
+      0%, 100% { transform: rotate(1.1deg); }
+
+      50% { transform: rotate(-1deg); }
+
+    }
+
+
+
+    /* Dampened tree shake burst */
+
+    .tree-svg-wrap.is-shaking .tier-1 { animation: shakeBurst 0.6s ease-out; }
+
+    .tree-svg-wrap.is-shaking .tier-2 { animation: shakeBurst 0.55s ease-out 0.04s; }
+
+    .tree-svg-wrap.is-shaking .tier-3 { animation: shakeBurst 0.5s ease-out 0.07s; }
+
+    .tree-svg-wrap.is-shaking .tier-4 { animation: shakeBurst 0.46s ease-out 0.1s; }
+
+    .tree-svg-wrap.is-shaking .tier-5 { animation: shakeBurst 0.42s ease-out 0.12s; }
+
+
+
+    @keyframes shakeBurst {
+
+      0% { transform: rotate(0deg); }
+
+      18% { transform: rotate(-4.2deg); }
+
+      38% { transform: rotate(3.8deg); }
+
+      58% { transform: rotate(-2.4deg); }
+
+      78% { transform: rotate(1.5deg); }
+
+      100% { transform: rotate(0deg); }
+
+    }
+
+
+
+    /* Twinkling Fairy Lights */
+
+    .fairy-light {
+
+      transform-box: fill-box;
+
+      transform-origin: center;
+
+      will-change: opacity, transform;
+
+      animation: bulbBlink var(--bdur, 1.8s) ease-in-out infinite var(--bdel, 0s);
+
+    }
+
+
+
+    @keyframes bulbBlink {
+
+      0%, 100% { opacity: 0.35; transform: scale(0.84); }
+
+      50% { opacity: 1; transform: scale(1.22); }
+
+    }
+
+
+
+    /* ============================================================
+
+       4. FIXED-ANCHOR STAR (ZERO CSS TRANSFORM ON WRAPPER)
+
+       ============================================================ */
+
+    .star-anchor {
+
+      cursor: pointer;
+
+    }
+
+
+
+    .star-ambient-glow {
+
+      pointer-events: none;
+
+      transform-origin: 0px 0px;
+
+      animation: starAmbientPulse 3s ease-in-out infinite alternate;
+
+    }
+
+
+
+    @keyframes starAmbientPulse {
+
+      0% { opacity: 0.6; transform: scale(0.92); }
+
+      100% { opacity: 0.94; transform: scale(1.06); }
+
+    }
+
+
+
+    .star-rays,
+
+    .star-halo,
+
+    .star-glint {
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transform-origin: 0px 0px;
+
+    }
+
+
+
+    .star-anchor.is-shining .star-rays {
+
+      animation: rayBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    }
+
+
+
+    .star-anchor.is-shining .star-halo-1 {
+
+      animation: haloExpand1 0.95s ease-out forwards;
+
+    }
+
+
+
+    .star-anchor.is-shining .star-halo-2 {
+
+      animation: haloExpand2 1.15s ease-out 0.1s forwards;
+
+    }
+
+
+
+    .star-anchor.is-shining .star-glint {
+
+      animation: glintFlash 0.65s ease-out forwards;
+
+    }
+
+
+
+    @keyframes rayBurst {
+
+      0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+
+      20% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+
+      65% { opacity: 0.85; transform: scale(1.38) rotate(28deg); }
+
+      100% { opacity: 0; transform: scale(1.65) rotate(42deg); }
+
+    }
+
+
+
+    @keyframes haloExpand1 {
+
+      0% { opacity: 0.95; transform: scale(0.45); }
+
+      100% { opacity: 0; transform: scale(2.8); }
+
+    }
+
+
+
+    @keyframes haloExpand2 {
+
+      0% { opacity: 0.75; transform: scale(0.35); }
+
+      100% { opacity: 0; transform: scale(3.4); }
+
+    }
+
+
+
+    @keyframes glintFlash {
+
+      0% { opacity: 0; transform: scale(0.75); }
+
+      25% { opacity: 1; transform: scale(1.22); }
+
+      100% { opacity: 0; transform: scale(0.95); }
+
+    }
+
+
+
+    /* ============================================================
+
+       5. GIFT BOXES — ZERO CSS TRANSFORMS (100% JS-ANIMATED SVG)
+
+       ============================================================ */
+
+    .gift-hitbox {
+
+      cursor: pointer;
+
+    }
+
+
+
+    .gift-snow-glow {
+
+      opacity: 0;
+
+      pointer-events: none;
+
+    }
+
+
+
+    /* ============================================================
+
+       6. BOTTOM WISHES (WHITE COMPUTER SOFT SKILLS, YELLOW (Sunheng))
+
+       ============================================================ */
+
+    .bottom-dock {
+
+      position: relative;
+
+      z-index: 30;
+
+      width: 100%;
+
+      flex: 0 0 auto;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 9px;
+
+      padding: 6px 12px max(14px, env(safe-area-inset-bottom));
+
+      pointer-events: none;
+
+    }
+
+
+
+    .footer-wishes {
+
+      text-align: center;
+
+      line-height: 1.32;
+
+      pointer-events: none;
+
+    }
+
+
+
+    .wishes-title {
+
+      font-size: clamp(0.84rem, 2.2vw, 1.15rem);
+
+      font-weight: 700;
+
+      letter-spacing: 0.1em;
+
+      color: #ffffff;
+
+      text-shadow:
+
+        0 2px 6px rgba(0, 0, 0, 0.85),
+
+        0 0 14px rgba(0, 0, 0, 0.55);
+
+    }
+
+
+
+    .wishes-brand {
+
+      color: #FFFFFF;
+
+      font-weight: 800;
+
+      letter-spacing: 0.12em;
+
+      text-shadow:
+
+        0 2px 8px rgba(0, 0, 0, 0.9),
+
+        0 0 12px rgba(255, 255, 255, 0.35);
+
+    }
+
+
+
+    .wishes-author {
+
+      font-size: clamp(0.98rem, 2.5vw, 1.3rem);
+
+      font-weight: 800;
+
+      color: #FFD700;
+
+      letter-spacing: 0.08em;
+
+      margin-top: 2px;
+
+      text-shadow:
+
+        0 0 10px rgba(255, 215, 0, 0.72),
+
+        0 0 22px rgba(245, 158, 11, 0.45),
+
+        0 2px 6px rgba(0, 0, 0, 0.88);
+
+    }
+
+
+
+    /* Sleek Glassmorphic Bottom-Center Control Pill */
+
+    .control-pill {
+
+      pointer-events: auto;
+
+      display: inline-flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 6px 10px;
+
+      border-radius: 9999px;
+
+      background: rgba(15, 23, 42, 0.74);
+
+      border: 1px solid rgba(255, 255, 255, 0.24);
+
+      backdrop-filter: blur(12px);
+
+      -webkit-backdrop-filter: blur(12px);
+
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+    }
+
+
+
+    .pill-btn {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      padding: 6px 12px;
+
+      border-radius: 9999px;
+
+      font-size: 0.75rem;
+
+      font-weight: 600;
+
+      letter-spacing: 0.02em;
+
+      color: #f1f5f9;
+
+      background: rgba(255, 255, 255, 0.12);
+
+      border: 1px solid rgba(255, 255, 255, 0.16);
+
+      cursor: pointer;
+
+      transition: background 0.18s ease, transform 0.15s ease;
+
+    }
+
+
+
+    .pill-btn:hover {
+
+      background: rgba(255, 255, 255, 0.24);
+
+    }
+
+
+
+    .pill-btn:active {
+
+      transform: scale(0.95);
+
+    }
+
+
+
+    .pill-btn.active {
+
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+
+      border-color: rgba(254, 240, 138, 0.75);
+
+      color: #ffffff;
+
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+
+    }
+
+  </style>
+
+<style>
+/* Combined welcome page from Christmas.html */
+#welcomeScreen .button {
+	display: inline-block;
+	-webkit-box-sizing:border-box;
+	   -moz-box-sizing:border-box;
+	        box-sizing:border-box;
+	min-width:100px;
+	padding: 22px 33px;
+	font-family: "Lobster", cursive;
+	font-size: 26px;
+	line-height: 26px;
+	text-decoration: none;
+	color: #FFF;
+	text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+	background: #5e0d0c;
+	outline: none;
+	border-radius: 15px;
+	border: 1px solid #4c0300;
+	box-shadow:
+		inset 1px 1px 0px rgba(255,255,255,0.25), 
+		inset 0 0 6px #a23227, 
+		inset 0 80px 80px -40px #ac3223, 
+		1px 1px 3px rgba(0,0,0,0.75); 
+		
+	position: relative;
+	overflow: visible; 
+	-webkit-transition: 500ms linear;
+	   -moz-transition: 500ms linear;
+	     -o-transition: 500ms linear;
+					transition: 500ms linear;
+}
+#welcomeScreen .button::before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: -7px;
+	left: -3px;
+	right: 0;
+	height: 23px;
+	background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAXCAYAAACS5bYWAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAABFpJREFUeNrUV0tIo1cUvpkYjQ4xxSA6DxuNqG0dtaUKOgs3s6i0dFd3pSsXdjeIixakiGA34sZuXCkoONLFwJTK4GMYLYXg29gatTpiXurkbd7vv9/5ub+IxuhA7eiFQ5Kbc8/57ne/e87/ywRBYLdl3GG3aNwqsLJ0k0tLS+fmcnNzWUVFBVMoFGx2djarvLxcm5OTw+bm5iytra2xc4ExNjY27iqVyvvwK6CpeDzuCYVC1urq6qDA9UcfPp+PHR4esmAwKK6tr68/l5/8rgQ2Ozub1dbWyiYmJooaGxt/VqvV38jlchX9l0qlwoFA4DWS/RKLxRxFRUVf5+XlPcaaT2AP0sVPJBL2SCRiAPBpu93+vKamZo/Ae71eZjabWV1dXVqw7CKwp43ksrCw8Bhg7MJ/PLDZ5PHx8cz29vYT5JGD/bSYLgTrcDgYdk6siSc6NjZWDaAe4ZoHQL+cmZnRpZPnhWDpD8kw7uKo9ML/NMCsd2tr61vkzboMrEyv138M7TyLRqMWMBsX3sMgaZhMpp+AR5EJrCocDpuEGzKg4x8khs+CVWxubvZfR9JkMik4nU7BarUKLpeLmLsKuwIqTLynp4fqmIzASrqQT09Pf1VVVfX0KsWZ6uHBwQHTaDSsoKAgo6/H4xHLEcrVyRwuEisrKzs5XrrIVAVwiUVDKRRrL+YI32ewdVhMApuHWvcj6vids6J2u90MF4yBHUZNgKoEBaRBQalJqFSqtJfUYrGIlQX+ydXVVTN+u0tKSjQNDQ1axJVl2iTypebn55d7e3v/kqoDgZU1NTU9LCws/Py0M+2ekuGincxJ3yF+18jIyHJLS0slQJUWFxczrBeBE0vE5tHRkbixlZWVfSR8gTX/0P5gH7S1tX3Z3t7+BW8qAvwSfr8/jA0EIRM/qoFtampqbW9vTw+XA+ojUruVd3Z2tvb19T2TQFEim81GgVJoCvvj4+NLOJZgaWmpemdn5y3a6BbcnJDAw8HBwac6ne6eqCW5XDwB3qVSqM9/DAwMUNy/eVLabT7sI25qwgujThCBhWE+mAt2yNc4SQKSZrOQQE1HS22VJkmPAGTr7+//fX19fRk+Zgq0trbGeFAKEAQT98BSqKOj47vm5uaa/Px8JeIk4GcaHh6eWlxcfAU/A8xG67BxAX3fwdcbYUpSDJ06Z49Ak8ZC3OL8f3YiA4PBYKdLQ2AJ9OTk5GpXV9cQiCVh79M94QtlPLDUE/1gPNrd3f0W33W4cBoco48zQuy/IZYAMnGqlSc4c66L9JruQUaSARXeT8HGKzxAqFBekni6+h46+pMzGiJGMgTOJh1yU/KNEGDvZWvfBawkA9ppwGg0mrRa7SOI2g+gxOgbJIpdFpj72PnxSnPX8vqRxTURgBQWKisrH+GThOm+CtAzoK/9/Uiqq/6hoaHfdnd3jaOjo7/yY7yxbwqkWy3sQzpS2C6YirwvUJk0y7hurfyGRrnduPGvAAMASmo8wzeVwfsAAAAASUVORK5CYII=) no-repeat 0 0,
+	url(data:image/png;base64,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) no-repeat 50% 0,
+	url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAXCAYAAACFxybfAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAodJREFUeNrsVb1rWlEUv2pN/GqspKRSKFYXWzEloIWif0Fn6dJChQ7OQil0qd3EzcEpg0OgdHDr4CQODk7VRlLMEIVqApX4We0zflR9/Z1Ui4T34ksaaAYP/Hzc673n/M6550PG8zz73yKjn0wm83fDYDAwo9HINBrNnwOQg4MDs0ql2lQqlfdAWont7ng8Pjw+Ps44nc4G1pI9EXWaSOzt7TGO42aH5Pv7+08ajUZ0MBiUeXEZd7vdL5VK5fX29rZ+5tQiEmdxKrlcjsEYczgcynK5/BKKv/IXFNz/XiqVXkHdjUuRIA9SqdRD8or/R8Ez9fr9fqHVakUR4c2z0REjIQuHw2ZcrPBXLCA0RHTezEdHjIQqkUhEr9I4HOILhQLf6/VoOUFEvDMiQiToDx1Cdz+bzZ6bUFarlel0OkkVUK/XWbvdPoVer5fh3ntsfwJ+CJ2XA4p0Op1bpBgJyxDehQQ6nQ5DZXHBYDBZq9V+EhFUndnr9drEqoc2bwJbwGPgtohuVSwWe2Gz2TZMJpNgRKi6qtUqg2EWj8dTgUDgo0KhWPN4PC70EvXOzs67fD6/S6kiRIKeZA1YJ2MiJNbdbvfTUCjkV6vVK2hcDF8GI2w0GrGTkxM2HA5PDxaLxSOfz/cWEfk81X0XIMMFgJJ/srBjCgk8IdcfuVyuZ36//7nFYtkQyAMumUzuRiKRD0jMFLa+AZOpYwqgB/ziBVqmVBKUO7eAB/R0WG/Z7XaTVqtdbTabHJL6EK2djBaBPHA0NSqpbUsiMUeEBgpF4Q5AbZrmSJ/yEWgBTaBNHl9kdkgmMUeG7qwAq9PqovceTA3zlxlgsuswyuXsGsiSxJLEkoSY/BZgAEjRodi+uBruAAAAAElFTkSuQmCC) no-repeat 100% 0;
+	
+}
+#welcomeScreen .button:hover {
+	background: #a61715;
+	text-shadow: 0 1px 2px rgba(0,0,0,0.75), 0 0 40px #FFF;
+	box-shadow:
+		inset 1px 1px 0px rgba(255,255,255,0.25), 
+		inset 0 0 6px #da3b2c, 
+		inset 0 80px 80px -40px #dd4330, 
+		1px 1px 3px rgba(0,0,0,0.75); 
+		
+}
+#welcomeScreen .button:focus {
+	outline: none; 
+}
+#welcomeScreen .button:active {
+	box-shadow:
+		inset 1px 1px 0px rgba(255,255,255,0.25), 
+		inset 0 0 6px #da3b2c, 
+		inset 0 80px 80px -40px #dd4330, 
+		0px 1px 0px rgba(255,255,255,0.25); 
+		
+	-webkit-transition: 50ms linear;
+	   -moz-transition: 50ms linear;
+	     -o-transition: 50ms linear;
+	        transition: 50ms linear;
+}
+#welcomeScreen .bg {
+	width: 100%;
+	height: 100%;
+	display: table;
+	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNzUlIj4KICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNkMzU0NDgiIHN0b3Atb3BhY2l0eT0iMSIvPgogICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNGExMTBjIiBzdG9wLW9wYWNpdHk9IjEiLz4KICA8L3JhZGlhbEdyYWRpZW50PgogIDxyZWN0IHg9Ii01MCIgeT0iLTUwIiB3aWR0aD0iMTAxIiBoZWlnaHQ9IjEwMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+	background: -moz-radial-gradient(center, ellipse cover, #d35448 0%, #4a110c 100%); 
+	background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%,#d35448), color-stop(100%,#4a110c)); 
+	background: -webkit-radial-gradient(center, ellipse cover, #d35448 0%,#4a110c 100%); 
+	background: -o-radial-gradient(center, ellipse cover, #d35448 0%,#4a110c 100%); 
+	background: -ms-radial-gradient(center, ellipse cover, #d35448 0%,#4a110c 100%); 
+	background: radial-gradient(ellipse at center, #d35448 0%,#4a110c 100%); 
+}
+#welcomeScreen .centerer {
+		display: table-cell;
+		vertical-align: middle;
+		text-align: center;
+		
+		background-image: url(data:image/png;base64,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);
+
+	}
+#welcomeScreen { position:fixed; inset:0; z-index:100; width:100%; height:100%; overflow:hidden; font-family:'Lobster',cursive; }
+#welcomeScreen .bg {min-height:100%;}
+#welcomeScreen .button {cursor:pointer;}
+#welcomeScreen .centerer {padding:18px;}
+#welcomeScreen .snowflake {display:none;}
+#welcomeScreen.is-hidden {display:none;}
+
+</style>
+<style>
+#backWelcomeBtn { position:absolute; top: max(12px, env(safe-area-inset-top)); left:12px; z-index:40; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:9px 15px; background:rgba(15,23,42,.82); color:#fff; font:600 13px Poppins, sans-serif; cursor:pointer; backdrop-filter:blur(8px); }
+#backWelcomeBtn:hover, #backWelcomeBtn:focus-visible { background:#334155; outline:2px solid #fde047; outline-offset:2px; }
+@media(max-width:600px){#backWelcomeBtn{font-size:12px;padding:7px 10px;top:8px;left:8px}}
+</style>
+</head>
+
+<body>
+<div id="welcomeScreen" aria-label="Christmas welcome page">
+<div class="bg">
+<div class="centerer">
+<p class="card">Please Click the Button:</p>
+<a class="button" href="#" id="enterChristmas">🎄 Merry Christmas 🎄</a>
+</div>
+</div>
+</div>
+
+  <main class="scene" id="scene">
+<button class="card" id="backWelcomeBtn" type="button" aria-label="Back to Christmas welcome page">&#8592; Back</button>
+
+    <!-- Subtle Aurora Borealis Sky Glow -->
+
+    <div class="aurora" aria-hidden="true"></div>
+
+
+
+    <!-- Twinkling Background Stars -->
+
+    <div class="stars-layer" id="starsLayer" aria-hidden="true"></div>
+
+
+
+    <!-- Soft Glowing Crescent Moon -->
+
+    <div class="moon" aria-hidden="true"></div>
+
+
+
+    <!-- Background Snowfall Canvas (behind hills & tree) -->
+
+    <canvas id="snowBackCanvas" aria-hidden="true"></canvas>
+
+
+
+    <!-- Layered Snowy Hills & Distant Pine Silhouettes -->
+
+    <svg class="horizon-bg" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+
+      <defs>
+
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+
+          <stop offset="0%" stop-color="#1e3a5f" />
+
+          <stop offset="100%" stop-color="#0f1f3d" />
+
+        </linearGradient>
+
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+
+          <stop offset="0%" stop-color="#475569" />
+
+          <stop offset="50%" stop-color="#1e293b" />
+
+          <stop offset="100%" stop-color="#0f172a" />
+
+        </linearGradient>
+
+        <linearGradient id="snowFloor" x1="0" y1="0" x2="0" y2="1">
+
+          <stop offset="0%" stop-color="#1e3a5f" />
+
+          <stop offset="40%" stop-color="#0f2547" />
+
+          <stop offset="100%" stop-color="#061226" />
+
+        </linearGradient>
+
+      </defs>
+
+
+
+      <path d="M0,185 Q240,120 480,175 T960,155 T1440,180 L1440,320 L0,320 Z" fill="url(#hillBack)" opacity="0.82" />
+
+
+
+      <g fill="#0a162b" opacity="0.92">
+
+        <polygon points="85,180 65,240 105,240" />
+
+        <polygon points="85,160 70,210 100,210" />
+
+        <polygon points="150,192 135,245 165,245" />
+
+        <polygon points="210,170 190,235 230,235" />
+
+        <polygon points="1220,175 1198,238 1242,238" />
+
+        <polygon points="1220,154 1204,205 1236,205" />
+
+        <polygon points="1290,190 1272,248 1308,248" />
+
+        <polygon points="1365,168 1345,232 1385,232" />
+
+      </g>
+
+
+
+      <path d="M0,222 Q360,175 720,216 T1440,204 L1440,320 L0,320 Z" fill="url(#hillMid)" opacity="0.85" />
+
+      <path d="M0,248 Q340,216 720,244 T1440,236 L1440,320 L0,320 Z" fill="url(#snowFloor)" />
+
+      <!-- Soft moonlight snow rim -->
+
+      <path d="M0,248 Q340,216 720,244 T1440,236" fill="none" stroke="rgba(226, 232, 240, 0.35)" stroke-width="2" />
+
+    </svg>
+
+
+
+    <!-- Stylish Glowing Header -->
+
+    <header class="header-wrap">
+
+      <h1 class="headline">Happy Merry Christmas</h1>
+
+      <p class="sub-greeting">Click the Star for a Golden Shine &amp; Click Any Gift for a Snow Fountain!</p>
+
+    </header>
+
+
+
+    <!-- Centered Responsive SVG Christmas Tree & 6 Glitch-Free Gifts -->
+
+    <section class="tree-stage" aria-label="Interactive Christmas Tree and Gifts">
+
+      <div class="tree-svg-wrap" id="treeWrap">
+
+        <div class="tree-ground-glow" aria-hidden="true"></div>
+
+
+
+        <svg id="christmasTreeSvg" viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+
+          <defs>
+
+            <!-- Evergreen Foliage Gradients -->
+
+            <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+
+              <stop offset="0%" stop-color="#15803d" />
+
+              <stop offset="100%" stop-color="#052e16" />
+
+            </linearGradient>
+
+            <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+
+              <stop offset="0%" stop-color="#22c55e" />
+
+              <stop offset="100%" stop-color="#064e3b" />
+
+            </linearGradient>
+
+            <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+
+              <stop offset="0%" stop-color="#4ade80" />
+
+              <stop offset="100%" stop-color="#14532d" />
+
+            </linearGradient>
+
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+
+              <stop offset="0%" stop-color="#3f2314" />
+
+              <stop offset="50%" stop-color="#78350f" />
+
+              <stop offset="100%" stop-color="#2e180b" />
+
+            </linearGradient>
+
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+
+              <stop offset="0%" stop-color="#ffffff" />
+
+              <stop offset="38%" stop-color="#fef08a" />
+
+              <stop offset="72%" stop-color="#f59e0b" />
+
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+
+            </radialGradient>
+
+            <radialGradient id="giftSnowInner" cx="50%" cy="18%" r="82%">
+
+              <stop offset="0%" stop-color="#ffffff" />
+
+              <stop offset="55%" stop-color="#e0f2fe" />
+
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.18" />
+
+            </radialGradient>
+
+            <!-- Glossy Bauble Gradients -->
+
+            <radialGradient id="baubleRed" cx="34%" cy="30%" r="68%">
+
+              <stop offset="0%" stop-color="#fecaca" />
+
+              <stop offset="40%" stop-color="#ef4444" />
+
+              <stop offset="100%" stop-color="#7f1d1d" />
+
+            </radialGradient>
+
+            <radialGradient id="baubleGold" cx="34%" cy="30%" r="68%">
+
+              <stop offset="0%" stop-color="#fef9c3" />
+
+              <stop offset="44%" stop-color="#f59e0b" />
+
+              <stop offset="100%" stop-color="#78350f" />
+
+            </radialGradient>
+
+            <radialGradient id="baubleBlue" cx="34%" cy="30%" r="68%">
+
+              <stop offset="0%" stop-color="#bae6fd" />
+
+              <stop offset="44%" stop-color="#0ea5e9" />
+
+              <stop offset="100%" stop-color="#0c4a6e" />
+
+            </radialGradient>
+
+            <radialGradient id="baubleMagenta" cx="34%" cy="30%" r="68%">
+
+              <stop offset="0%" stop-color="#fbcfe8" />
+
+              <stop offset="44%" stop-color="#db2777" />
+
+              <stop offset="100%" stop-color="#701a75" />
+
+            </radialGradient>
+
+          </defs>
+
+
+
+          <!-- Ground shadow under tree & gifts -->
+
+          <ellipse cx="300" cy="566" rx="248" ry="28" fill="rgba(0, 0, 0, 0.38)" />
+
+
+
+          <!-- Tree Trunk -->
+
+          <rect x="274" y="476" width="52" height="82" rx="7" fill="url(#trunkGrad)" />
+
+
+
+          <!-- TIER 1 (Bottom wide tier) -->
+
+          <g>
+
+            <g class="branch-tier-inner tier-1">
+
+              <path d="M300,342 L96,496 Q142,516 188,492 Q232,524 276,496 Q300,526 324,496 Q368,524 412,492 Q458,516 504,496 Z" fill="url(#pineDark)" />
+
+              <path d="M300,342 L134,482 Q188,500 240,478 Q300,506 360,478 Q412,500 466,482 Z" fill="url(#pineMid)" opacity="0.58" />
+
+              <path d="M96,496 Q128,486 158,502 Q174,492 188,492 Q142,516 96,496 Z" fill="#f1f5f9" opacity="0.72" />
+
+              <path d="M504,496 Q472,486 442,502 Q426,492 412,492 Q458,516 504,496 Z" fill="#f1f5f9" opacity="0.72" />
+
+              <path d="M144,462 Q300,524 456,462" fill="none" stroke="#fde047" stroke-width="3.6" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.88" />
+
+            </g>
+
+          </g>
+
+
+
+          <!-- TIER 2 -->
+
+          <g>
+
+            <g class="branch-tier-inner tier-2">
+
+              <path d="M300,264 L128,414 Q170,434 210,410 Q254,438 300,414 Q346,438 390,410 Q430,434 472,414 Z" fill="url(#pineMid)" />
+
+              <path d="M300,264 L160,400 Q210,418 258,396 Q300,420 342,396 Q390,418 440,400 Z" fill="url(#pineLight)" opacity="0.42" />
+
+              <path d="M128,414 Q156,406 178,420 Q156,428 128,414 Z" fill="#f1f5f9" opacity="0.68" />
+
+              <path d="M472,414 Q444,406 422,420 Q444,428 472,414 Z" fill="#f1f5f9" opacity="0.68" />
+
+              <path d="M164,386 Q300,436 436,386" fill="none" stroke="#fbbf24" stroke-width="3.6" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.9" />
+
+            </g>
+
+          </g>
+
+
+
+          <!-- TIER 3 -->
+
+          <g>
+
+            <g class="branch-tier-inner tier-3">
+
+              <path d="M300,194 L162,336 Q200,354 236,332 Q270,358 300,336 Q330,358 364,332 Q400,354 438,336 Z" fill="url(#pineDark)" />
+
+              <path d="M300,194 L190,322 Q232,338 268,320 Q300,340 332,320 Q368,338 410,322 Z" fill="url(#pineLight)" opacity="0.46" />
+
+              <path d="M192,310 Q300,354 408,310" fill="none" stroke="#fef08a" stroke-width="3.4" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.92" />
+
+            </g>
+
+          </g>
+
+
+
+          <!-- TIER 4 -->
+
+          <g>
+
+            <g class="branch-tier-inner tier-4">
+
+              <path d="M300,128 L196,258 Q230,274 264,254 Q300,276 336,254 Q370,274 404,258 Z" fill="url(#pineMid)" />
+
+              <path d="M218,238 Q300,274 382,238" fill="none" stroke="#fde047" stroke-width="3.2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.95" />
+
+            </g>
+
+          </g>
+
+
+
+          <!-- TIER 5 (Top crown) -->
+
+          <g>
+
+            <g class="branch-tier-inner tier-5">
+
+              <path d="M300,68 L230,184 Q264,196 300,178 Q336,196 370,184 Z" fill="url(#pineLight)" />
+
+              <path d="M248,162 Q300,186 352,162" fill="none" stroke="#fef08a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.95" />
+
+            </g>
+
+          </g>
+
+
+
+          <!-- Glossy Ornaments / Baubles -->
+
+          <g id="ornamentsLayer" pointer-events="none">
+
+            <circle cx="256" cy="176" r="9" fill="url(#baubleRed)" />
+
+            <circle cx="342" cy="180" r="8.5" fill="url(#baubleGold)" />
+
+            <circle cx="302" cy="230" r="10.5" fill="url(#baubleBlue)" />
+
+            <circle cx="236" cy="252" r="10" fill="url(#baubleMagenta)" />
+
+            <circle cx="368" cy="256" r="10.5" fill="url(#baubleRed)" />
+
+            <circle cx="216" cy="320" r="11.5" fill="url(#baubleGold)" />
+
+            <circle cx="292" cy="316" r="11" fill="url(#baubleRed)" />
+
+            <circle cx="384" cy="324" r="11" fill="url(#baubleBlue)" />
+
+            <circle cx="182" cy="398" r="12.5" fill="url(#baubleBlue)" />
+
+            <circle cx="262" cy="406" r="12" fill="url(#baubleMagenta)" />
+
+            <circle cx="346" cy="400" r="12.5" fill="url(#baubleGold)" />
+
+            <circle cx="420" cy="404" r="11.5" fill="url(#baubleRed)" />
+
+            <circle cx="152" cy="478" r="13.5" fill="url(#baubleRed)" />
+
+            <circle cx="228" cy="486" r="13" fill="url(#baubleGold)" />
+
+            <circle cx="316" cy="482" r="13.5" fill="url(#baubleBlue)" />
+
+            <circle cx="394" cy="484" r="13" fill="url(#baubleMagenta)" />
+
+            <circle cx="454" cy="476" r="12.5" fill="url(#baubleGold)" />
+
+          </g>
+
+
+
+          <!-- Dynamic Fairy Lights Container -->
+
+          <g id="lightsLayer" pointer-events="none"></g>
+
+
+
+          <!-- ========================================================
+
+               FIXED-ANCHOR UPPER TREE STAR (ZERO MOVEMENT / ZERO GLITCH)
+
+               ======================================================== -->
+
+          <g class="star-anchor" id="starAnchor" transform="translate(300, 62)" role="button" aria-label="Click star for golden shine">
+
+            <circle cx="0" cy="0" r="46" fill="transparent" pointer-events="all" />
+
+            <circle class="star-ambient-glow" cx="0" cy="0" r="40" fill="url(#starGlow)" />
+
+            <circle class="star-halo star-halo-1" cx="0" cy="0" r="28" fill="none" stroke="#fef08a" stroke-width="4.5" />
+
+            <circle class="star-halo star-halo-2" cx="0" cy="0" r="28" fill="none" stroke="#f59e0b" stroke-width="3" />
+
+            <g class="star-rays" id="starRays"></g>
+
+            <polygon
+
+              points="0,-30 8.5,-9.5 30,-8 13.2,6 18.5,27.5 0,15.2 -18.5,27.5 -13.2,6 -30,-8 -8.5,-9.5"
+
+              fill="#fef08a"
+
+              stroke="#f59e0b"
+
+              stroke-width="2.2"
+
+              stroke-linejoin="round"
+
+            />
+
+            <polygon
+
+              class="star-glint"
+
+              points="0,-27 6,-6 27,-6 10,6 15,24 0,12 -15,24 -10,6 -27,-6 -6,-6"
+
+              fill="#ffffff"
+
+            />
+
+            <circle cx="0" cy="0" r="6" fill="#ffffff" />
+
+          </g>
+
+
+
+          <!-- ========================================================
+
+               6 COMPLETELY GLITCH-FREE GIFT BOXES
+
+               NO CSS transforms on wrappers or lids!
+
+               Hinged lids are animated strictly in JS requestAnimationFrame
+
+               via lidEl.setAttribute('transform', ...)
+
+               ======================================================== -->
+
+
+
+          <!-- Gift 1: Gold & Crimson (Far Left) -->
+
+          <g class="gift-anchor" data-gift="0" data-hinge-x="0" data-hinge-y="14" data-open-x="29" data-open-y="14" transform="translate(56, 514)" role="button" aria-label="Click gold gift to open">
+
+            <rect x="0" y="14" width="58" height="46" rx="5" fill="#b45309" />
+
+            <rect x="0" y="14" width="58" height="46" rx="5" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="24" y="14" width="10" height="46" fill="#dc2626" />
+
+            <ellipse cx="29" cy="16" rx="25" ry="6" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 14)">
+
+              <rect x="-4" y="5" width="66" height="14" rx="4" fill="#f59e0b" />
+
+              <rect x="-4" y="5" width="66" height="5" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="24" y="5" width="10" height="14" fill="#dc2626" />
+
+              <ellipse cx="23" cy="3" rx="8" ry="4.5" transform="rotate(-18 23 3)" fill="#ef4444" />
+
+              <ellipse cx="35" cy="3" rx="8" ry="4.5" transform="rotate(18 35 3)" fill="#ef4444" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="70" height="64" fill="transparent" pointer-events="all" />
+
+          </g>
+
+
+
+          <!-- Gift 2: Red & Gold (Left) -->
+
+          <g class="gift-anchor" data-gift="1" data-hinge-x="0" data-hinge-y="18" data-open-x="36" data-open-y="18" transform="translate(128, 498)" role="button" aria-label="Click red gift to open">
+
+            <rect x="0" y="18" width="72" height="58" rx="6" fill="#b91c1c" />
+
+            <rect x="0" y="18" width="72" height="58" rx="6" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="30" y="18" width="12" height="58" fill="#fbbf24" />
+
+            <rect x="0" y="42" width="72" height="10" fill="#fbbf24" />
+
+            <ellipse cx="36" cy="20" rx="31" ry="7" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 18)">
+
+              <rect x="-5" y="7" width="82" height="17" rx="5" fill="#ef4444" />
+
+              <rect x="-5" y="7" width="82" height="6" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="30" y="7" width="12" height="17" fill="#fbbf24" />
+
+              <ellipse cx="29" cy="5" rx="11" ry="6" transform="rotate(-20 29 5)" fill="#fde047" />
+
+              <ellipse cx="43" cy="5" rx="11" ry="6" transform="rotate(20 43 5)" fill="#fde047" />
+
+              <circle cx="36" cy="7" r="4.8" fill="#f59e0b" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="84" height="80" fill="transparent" pointer-events="all" />
+
+          </g>
+
+
+
+          <!-- Gift 3: Royal Blue & Gold (Front-Left Center) -->
+
+          <g class="gift-anchor" data-gift="2" data-hinge-x="0" data-hinge-y="16" data-open-x="32" data-open-y="16" transform="translate(216, 520)" role="button" aria-label="Click blue gift to open">
+
+            <rect x="0" y="16" width="64" height="48" rx="5" fill="#1e40af" />
+
+            <rect x="0" y="16" width="64" height="48" rx="5" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="26" y="16" width="12" height="48" fill="#fde047" />
+
+            <ellipse cx="32" cy="18" rx="27" ry="6" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 16)">
+
+              <rect x="-4" y="6" width="72" height="15" rx="4" fill="#2563eb" />
+
+              <rect x="-4" y="6" width="72" height="5" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="26" y="6" width="12" height="15" fill="#fde047" />
+
+              <ellipse cx="25" cy="4" rx="9" ry="5" transform="rotate(-18 25 4)" fill="#fef08a" />
+
+              <ellipse cx="39" cy="4" rx="9" ry="5" transform="rotate(18 39 4)" fill="#fef08a" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="76" height="68" fill="transparent" pointer-events="all" />
+
+          </g>
+
+
+
+          <!-- Gift 4: Emerald & Silver (Right Center) -->
+
+          <g class="gift-anchor" data-gift="3" data-hinge-x="0" data-hinge-y="16" data-open-x="34" data-open-y="16" transform="translate(298, 506)" role="button" aria-label="Click green gift to open">
+
+            <rect x="0" y="16" width="68" height="58" rx="6" fill="#047857" />
+
+            <rect x="0" y="16" width="68" height="58" rx="6" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="28" y="16" width="12" height="58" fill="#e2e8f0" />
+
+            <rect x="0" y="40" width="68" height="10" fill="#e2e8f0" />
+
+            <ellipse cx="34" cy="18" rx="29" ry="7" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 16)">
+
+              <rect x="-4" y="6" width="76" height="16" rx="5" fill="#10b981" />
+
+              <rect x="-4" y="6" width="76" height="5" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="28" y="6" width="12" height="16" fill="#e2e8f0" />
+
+              <ellipse cx="27" cy="4" rx="10" ry="5.5" transform="rotate(-22 27 4)" fill="#f8fafc" />
+
+              <ellipse cx="41" cy="4" rx="10" ry="5.5" transform="rotate(22 41 4)" fill="#f8fafc" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="80" height="78" fill="transparent" pointer-events="all" />
+
+          </g>
+
+
+
+          <!-- Gift 5: Magenta & Gold (Right) -->
+
+          <g class="gift-anchor" data-gift="4" data-hinge-x="0" data-hinge-y="16" data-open-x="33" data-open-y="16" transform="translate(384, 502)" role="button" aria-label="Click magenta gift to open">
+
+            <rect x="0" y="16" width="66" height="54" rx="6" fill="#9d174d" />
+
+            <rect x="0" y="16" width="66" height="54" rx="6" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="27" y="16" width="12" height="54" fill="#fef08a" />
+
+            <ellipse cx="33" cy="18" rx="28" ry="6.5" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 16)">
+
+              <rect x="-4" y="7" width="74" height="15" rx="4" fill="#db2777" />
+
+              <rect x="-4" y="7" width="74" height="5" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="27" y="7" width="12" height="15" fill="#fef08a" />
+
+              <ellipse cx="27" cy="4" rx="9.5" ry="5" transform="rotate(-20 27 4)" fill="#fde047" />
+
+              <ellipse cx="39" cy="4" rx="9.5" ry="5" transform="rotate(20 39 4)" fill="#fde047" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="78" height="74" fill="transparent" pointer-events="all" />
+
+          </g>
+
+
+
+          <!-- Gift 6: Deep Sky & Silver (Far Right) -->
+
+          <g class="gift-anchor" data-gift="5" data-hinge-x="0" data-hinge-y="14" data-open-x="29" data-open-y="14" transform="translate(468, 518)" role="button" aria-label="Click sky blue gift to open">
+
+            <rect x="0" y="14" width="58" height="44" rx="5" fill="#0369a1" />
+
+            <rect x="0" y="14" width="58" height="44" rx="5" fill="url(#giftSnowInner)" class="gift-snow-glow" />
+
+            <rect x="24" y="14" width="10" height="44" fill="#f8fafc" />
+
+            <ellipse cx="29" cy="16" rx="25" ry="6" fill="#ffffff" class="gift-snow-glow" />
+
+            <g class="gift-lid" transform="translate(0, 0) rotate(0, 0, 14)">
+
+              <rect x="-4" y="5" width="66" height="14" rx="4" fill="#0284c7" />
+
+              <rect x="-4" y="5" width="66" height="5" rx="2" fill="#ffffff" opacity="0.24" />
+
+              <rect x="24" y="5" width="10" height="14" fill="#f8fafc" />
+
+              <ellipse cx="23" cy="3" rx="8" ry="4.5" transform="rotate(-18 23 3)" fill="#e2e8f0" />
+
+              <ellipse cx="35" cy="3" rx="8" ry="4.5" transform="rotate(18 35 3)" fill="#e2e8f0" />
+
+            </g>
+
+            <rect class="gift-hitbox" x="-6" y="0" width="70" height="62" fill="transparent" pointer-events="all" />
+
+          </g>
+
+        </svg>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Bottom Wishes (White COMPUTER SOFT SKILLS, Yellow (Sunheng)) & Control Pill -->
+
+    <div class="bottom-dock">
+
+      <footer class="footer-wishes">
+
+        <p class="wishes-title">
+
+          Wishes by <span class="wishes-brand">COMPUTER SOFT SKILLS</span>
+
+        </p>
+
+        <p class="wishes-author">(Sunheng)</p>
+
+      </footer>
+
+
+
+      <nav class="control-pill" aria-label="Scene Controls">
+
+        <button class="pill-btn" id="snowToggleBtn" type="button" title="Cycle snow intensity">
+
+          <span>&#10052;</span>
+
+          <span id="snowModeLabel">Snow: Heavy</span>
+
+        </button>
+
+        <button class="pill-btn" id="shakeTreeBtn" type="button" title="Shake the Christmas tree">
+
+          <span>&#127876;</span>
+
+          <span>Shake Tree</span>
+
+        </button>
+
+        <button class="pill-btn" id="toggleGiftsBtn" type="button" title="Open all or reset gifts">
+
+          <span>&#127873;</span>
+
+          <span id="giftsToggleLabel">Open All Gifts</span>
+
+        </button>
+
+        <button class="pill-btn" id="soundToggleBtn" type="button" title="Toggle festive Web Audio chimes">
+
+          <span id="soundIcon">&#128263;</span>
+
+          <span id="soundLabel">Sound Off</span>
+
+        </button>
+
+      </nav>
+
+    </div>
+
+
+
+    <!-- Foreground Snowfall & Massive Gift Snow Fountain Canvas -->
+
+    <canvas id="snowFrontCanvas" aria-hidden="true"></canvas>
+
+  </main>
+
+
+
+  <script>
+
+    (function () {
+
+      'use strict';
+
+
+
+      /* ----------------------------------------------------------
+
+         1. TWINKLING BACKGROUND STARS
+
+         ---------------------------------------------------------- */
+
+      const starsLayer = document.getElementById('starsLayer');
+
+      const starFrag = document.createDocumentFragment();
+
+      for (let i = 0; i < 72; i++) {
+
+        const star = document.createElement('span');
+
+        star.className = 'star-bg';
+
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+
+        star.style.width = `${size}px`;
+
+        star.style.height = `${size}px`;
+
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+
+        star.style.top = `${(Math.random() * 56).toFixed(2)}%`;
+
+        star.style.setProperty('--dur', `${(Math.random() * 3.2 + 2).toFixed(2)}s`);
+
+        star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(2)}s`);
+
+        starFrag.appendChild(star);
+
+      }
+
+      starsLayer.appendChild(starFrag);
+
+
+
+      /* ----------------------------------------------------------
+
+         2. BUILD 10 TAPERED STARBURST RAYS AROUND FIXED ORIGIN (0,0)
+
+         ---------------------------------------------------------- */
+
+      const starRaysGroup = document.getElementById('starRays');
+
+      const RAY_COUNT = 10;
+
+      for (let i = 0; i < RAY_COUNT; i++) {
+
+        const angle = (i * 360) / RAY_COUNT;
+
+        const ray = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+
+        const outerLen = i % 2 === 0 ? 94 : 64;
+
+        ray.setAttribute('points', `0,-16 4,-28 0,-${outerLen} -4,-28`);
+
+        ray.setAttribute('fill', i % 2 === 0 ? '#fef08a' : '#ffffff');
+
+        ray.setAttribute('opacity', i % 2 === 0 ? '0.94' : '0.8');
+
+        ray.setAttribute('transform', `rotate(${angle})`);
+
+        starRaysGroup.appendChild(ray);
+
+      }
+
+
+
+      /* ----------------------------------------------------------
+
+         3. TREE FAIRY LIGHTS
+
+         ---------------------------------------------------------- */
+
+      const lightsLayer = document.getElementById('lightsLayer');
+
+      const lightCoords = [
+
+        [278, 160], [300, 168], [322, 160],
+
+        [244, 228], [274, 242], [328, 240], [356, 230],
+
+        [214, 298], [256, 318], [300, 322], [344, 316], [386, 300],
+
+        [182, 376], [228, 398], [278, 410], [324, 410], [372, 398], [416, 376],
+
+        [148, 456], [198, 474], [254, 490], [300, 494], [348, 490], [402, 474], [452, 456]
+
+      ];
+
+      const lightColors = ['#fde047', '#ff6b6b', '#38bdf8', '#ffffff', '#4ade80'];
+
+
+
+      lightCoords.forEach(([cx, cy], idx) => {
+
+        const bulb = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+
+        const color = lightColors[idx % lightColors.length];
+
+        bulb.setAttribute('cx', cx);
+
+        bulb.setAttribute('cy', cy);
+
+        bulb.setAttribute('r', '4.8');
+
+        bulb.setAttribute('fill', color);
+
+        bulb.setAttribute('class', 'fairy-light');
+
+        bulb.style.filter = `drop-shadow(0 0 6px ${color})`;
+
+        bulb.style.setProperty('--bdur', `${(1.3 + (idx % 5) * 0.35).toFixed(2)}s`);
+
+        bulb.style.setProperty('--bdel', `${(idx * 0.12).toFixed(2)}s`);
+
+        lightsLayer.appendChild(bulb);
+
+      });
+
+
+
+      /* ----------------------------------------------------------
+
+         4. DUAL-LAYER DPR-AWARE CANVAS SNOWFALL & BURST PARTICLES
+
+         ---------------------------------------------------------- */
+
+      const backCanvas = document.getElementById('snowBackCanvas');
+
+      const backCtx = backCanvas.getContext('2d');
+
+      const frontCanvas = document.getElementById('snowFrontCanvas');
+
+      const frontCtx = frontCanvas.getContext('2d');
+
+
+
+      let vw = 0;
+
+      let vh = 0;
+
+      let dpr = 1;
+
+      let targetParallaxX = 0;
+
+      let smoothParallaxX = 0;
+
+
+
+      const SNOW_MODES = [
+
+        { name: 'Light', backCount: 40, frontCount: 35, speedMult: 0.72, windMult: 0.55 },
+
+        { name: 'Heavy', backCount: 75, frontCount: 65, speedMult: 1.0, windMult: 0.9 },
+
+        { name: 'Blizzard', backCount: 135, frontCount: 120, speedMult: 1.85, windMult: 2.15 }
+
+      ];
+
+      let currentModeIdx = 1;
+
+
+
+      let backFlakes = [];
+
+      let frontFlakes = [];
+
+      let burstParticles = [];
+
+
+
+      function resizeCanvases() {
+
+        vw = window.innerWidth;
+
+        vh = window.innerHeight;
+
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+
+
+        [backCanvas, frontCanvas].forEach((canvas) => {
+
+          canvas.width = Math.round(vw * dpr);
+
+          canvas.height = Math.round(vh * dpr);
+
+          canvas.style.width = `${vw}px`;
+
+          canvas.style.height = `${vh}px`;
+
+        });
+
+
+
+        backCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        frontCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      }
+
+
+
+      function makeFlake(isFront, randomY) {
+
+        const depth = isFront ? 0.55 + Math.random() * 0.45 : 0.15 + Math.random() * 0.45;
+
+        return {
+
+          x: Math.random() * (vw + 60) - 30,
+
+          y: randomY ? Math.random() * vh : -10 - Math.random() * 30,
+
+          r: isFront ? 1.5 + depth * 2.5 : 0.9 + depth * 1.9,
+
+          depth,
+
+          vy: 28 + depth * 72,
+
+          vx: (Math.random() - 0.5) * 18,
+
+          phase: Math.random() * Math.PI * 2,
+
+          freq: 0.7 + Math.random() * 1.3,
+
+          alpha: isFront ? 0.52 + depth * 0.42 : 0.25 + depth * 0.45
+
+        };
+
+      }
+
+
+
+      function syncSnowCounts() {
+
+        const mode = SNOW_MODES[currentModeIdx];
+
+        while (backFlakes.length < mode.backCount) backFlakes.push(makeFlake(false, true));
+
+        if (backFlakes.length > mode.backCount) backFlakes.length = mode.backCount;
+
+
+
+        while (frontFlakes.length < mode.frontCount) frontFlakes.push(makeFlake(true, true));
+
+        if (frontFlakes.length > mode.frontCount) frontFlakes.length = mode.frontCount;
+
+      }
+
+
+
+      function updateAndDrawSnow(ctx, list, dt, mode) {
+
+        ctx.clearRect(0, 0, vw, vh);
+
+        ctx.fillStyle = '#ffffff';
+
+
+
+        for (let i = 0; i < list.length; i++) {
+
+          const f = list[i];
+
+          f.phase += f.freq * dt;
+
+          const sway = Math.sin(f.phase) * 24 * f.depth;
+
+          const wind = (sway + smoothParallaxX * 55 * f.depth) * mode.windMult;
+
+
+
+          f.x += (f.vx + wind) * dt;
+
+          f.y += f.vy * mode.speedMult * dt;
+
+
+
+          if (f.y > vh + 12) {
+
+            f.y = -10;
+
+            f.x = Math.random() * (vw + 60) - 30;
+
+          } else if (f.x > vw + 24) {
+
+            f.x = -16;
+
+          } else if (f.x < -24) {
+
+            f.x = vw + 16;
+
+          }
+
+
+
+          ctx.globalAlpha = f.alpha;
+
+          ctx.beginPath();
+
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+          ctx.fill();
+
+        }
+
+        ctx.globalAlpha = 1;
+
+      }
+
+
+
+      function spawnStarSparkles(x, y, count = 48) {
+
+        const colors = ['#fef08a', '#fde047', '#ffffff', '#f59e0b'];
+
+        for (let i = 0; i < count; i++) {
+
+          const angle = Math.random() * Math.PI * 2;
+
+          const speed = 65 + Math.random() * 210;
+
+          burstParticles.push({
+
+            x,
+
+            y,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed - 35,
+
+            r: 1.8 + Math.random() * 3.8,
+
+            gravity: 160,
+
+            drag: 0.96,
+
+            color: colors[i % colors.length],
+
+            alpha: 1,
+
+            decay: 0.72 + Math.random() * 0.55,
+
+            driftPhase: Math.random() * Math.PI * 2
+
+          });
+
+        }
+
+      }
+
+
+
+      function spawnGiftSnowFountain(x, y, count = 160) {
+
+        const snowColors = ['#ffffff', '#f8fafc', '#e0f2fe', '#f1f5f9'];
+
+        for (let i = 0; i < count; i++) {
+
+          const spread = (Math.random() - 0.5) * 1.15;
+
+          const angle = -Math.PI / 2 + spread;
+
+          const speed = 175 + Math.random() * 340;
+
+          burstParticles.push({
+
+            x: x + (Math.random() - 0.5) * 22,
+
+            y: y + (Math.random() - 0.5) * 6,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed,
+
+            r: 1.8 + Math.random() * 4.5,
+
+            gravity: 210 + Math.random() * 90,
+
+            drag: 0.982,
+
+            color: snowColors[i % snowColors.length],
+
+            alpha: 0.96,
+
+            decay: 0.22 + Math.random() * 0.26,
+
+            driftPhase: Math.random() * Math.PI * 2
+
+          });
+
+        }
+
+      }
+
+
+
+      function updateAndDrawBursts(dt) {
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+
+          const p = burstParticles[i];
+
+          p.driftPhase += dt * 3.2;
+
+          p.vx *= Math.pow(p.drag, dt * 60);
+
+          p.vy += p.gravity * dt;
+
+          p.x += (p.vx + Math.sin(p.driftPhase) * 22) * dt;
+
+          p.y += p.vy * dt;
+
+          p.alpha -= p.decay * dt;
+
+
+
+          if (p.alpha <= 0 || p.y > vh + 24) {
+
+            burstParticles.splice(i, 1);
+
+            continue;
+
+          }
+
+
+
+          frontCtx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+
+          frontCtx.fillStyle = p.color;
+
+          frontCtx.beginPath();
+
+          frontCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+          frontCtx.fill();
+
+        }
+
+        frontCtx.globalAlpha = 1;
+
+      }
+
+
+
+      /* ----------------------------------------------------------
+
+         5. PURE JS EASED SVG ANIMATION FOR ALL 6 GIFT BOX LIDS
+
+         ---------------------------------------------------------- */
+
+      const svgEl = document.getElementById('christmasTreeSvg');
+
+      const giftStates = Array.from(document.querySelectorAll('.gift-anchor')).map((el) => {
+
+        return {
+
+          el,
+
+          lidEl: el.querySelector('.gift-lid'),
+
+          snowEls: Array.from(el.querySelectorAll('.gift-snow-glow')),
+
+          hitboxEl: el.querySelector('.gift-hitbox'),
+
+          hingeX: parseFloat(el.dataset.hingeX) || 0,
+
+          hingeY: parseFloat(el.dataset.hingeY) || 14,
+
+          openX: parseFloat(el.dataset.openX) || 30,
+
+          openY: parseFloat(el.dataset.openY) || 14,
+
+          isOpen: false,
+
+          progress: 0 // 0 = closed, 1 = fully open
+
+        };
+
+      });
+
+
+
+      function getSvgPointScreenCoords(localEl, localX, localY) {
+
+        try {
+
+          if (svgEl.createSVGPoint && localEl.getScreenCTM) {
+
+            const pt = svgEl.createSVGPoint();
+
+            pt.x = localX;
+
+            pt.y = localY;
+
+            const ctm = localEl.getScreenCTM();
+
+            if (ctm) {
+
+              const transformed = pt.matrixTransform(ctm);
+
+              return { x: transformed.x, y: transformed.y };
+
+            }
+
+          }
+
+        } catch (err) {
+
+          // Fallback to bounding rect below
+
+        }
+
+        const rect = localEl.getBoundingClientRect();
+
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height * 0.28 };
+
+      }
+
+
+
+      function easeOutCubic(t) {
+
+        return 1 - Math.pow(1 - t, 3);
+
+      }
+
+
+
+      function updateGiftLids(dt) {
+
+        const speed = 3.2; // Smooth ~0.31s open/close duration
+
+        for (let i = 0; i < giftStates.length; i++) {
+
+          const g = giftStates[i];
+
+          const target = g.isOpen ? 1 : 0;
+
+          if (Math.abs(g.progress - target) < 0.001) {
+
+            g.progress = target;
+
+          } else if (g.progress < target) {
+
+            g.progress = Math.min(target, g.progress + speed * dt);
+
+          } else {
+
+            g.progress = Math.max(target, g.progress - speed * dt);
+
+          }
+
+
+
+          const eased = easeOutCubic(g.progress);
+
+          const angle = -118 * eased;
+
+          const lift = -4 * eased;
+
+          g.lidEl.setAttribute(
+
+            'transform',
+
+            `translate(0, ${lift.toFixed(2)}) rotate(${angle.toFixed(2)}, ${g.hingeX}, ${g.hingeY})`
+
+          );
+
+
+
+          const snowOpacity = eased.toFixed(3);
+
+          for (let j = 0; j < g.snowEls.length; j++) {
+
+            g.snowEls[j].style.opacity = snowOpacity;
+
+          }
+
+        }
+
+      }
+
+
+
+      /* ----------------------------------------------------------
+
+         6. MAIN 60FPS ANIMATION LOOP (WITH DELTA-TIME CLAMPING)
+
+         ---------------------------------------------------------- */
+
+      let lastTime = performance.now();
+
+      function frame(now) {
+
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+
+        lastTime = now;
+
+
+
+        smoothParallaxX += (targetParallaxX - smoothParallaxX) * Math.min(1, dt * 6);
+
+
+
+        const mode = SNOW_MODES[currentModeIdx];
+
+        updateAndDrawSnow(backCtx, backFlakes, dt, mode);
+
+        updateAndDrawSnow(frontCtx, frontFlakes, dt, mode);
+
+        updateGiftLids(dt);
+
+        updateAndDrawBursts(dt);
+
+
+
+        requestAnimationFrame(frame);
+
+      }
+
+
+
+      window.addEventListener('resize', () => {
+
+        resizeCanvases();
+
+        syncSnowCounts();
+
+      });
+
+
+
+      window.addEventListener('mousemove', (e) => {
+
+        targetParallaxX = (e.clientX / Math.max(vw, 1)) * 2 - 1;
+
+      }, { passive: true });
+
+
+
+      window.addEventListener('touchmove', (e) => {
+
+        if (e.touches && e.touches[0]) {
+
+          targetParallaxX = (e.touches[0].clientX / Math.max(vw, 1)) * 2 - 1;
+
+        }
+
+      }, { passive: true });
+
+
+
+      /* ----------------------------------------------------------
+
+         7. INTERACTIONS: STAR, GIFTS, TREE SHAKE, SNOW, SOUND
+
+         ---------------------------------------------------------- */
+
+      const treeWrap = document.getElementById('treeWrap');
+
+      const starAnchor = document.getElementById('starAnchor');
+
+      const shakeTreeBtn = document.getElementById('shakeTreeBtn');
+
+      const snowToggleBtn = document.getElementById('snowToggleBtn');
+
+      const snowModeLabel = document.getElementById('snowModeLabel');
+
+      const toggleGiftsBtn = document.getElementById('toggleGiftsBtn');
+
+      const giftsToggleLabel = document.getElementById('giftsToggleLabel');
+
+
+
+      function syncGiftsButtonLabel() {
+
+        const allOpen = giftStates.every((g) => g.isOpen);
+
+        giftsToggleLabel.textContent = allOpen ? 'Reset Gifts' : 'Open All Gifts';
+
+      }
+
+
+
+      function triggerTreeShake() {
+
+        treeWrap.classList.remove('is-shaking');
+
+        void treeWrap.offsetWidth;
+
+        treeWrap.classList.add('is-shaking');
+
+
+
+        const rect = treeWrap.getBoundingClientRect();
+
+        spawnGiftSnowFountain(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42, 42);
+
+        playSoftChime([659.25, 987.77]);
+
+      }
+
+
+
+      // Upper tree star click: shine burst ONLY, zero movement
+
+      starAnchor.addEventListener('click', (e) => {
+
+        e.stopPropagation();
+
+        starAnchor.classList.remove('is-shining');
+
+        void starAnchor.offsetWidth;
+
+        starAnchor.classList.add('is-shining');
+
+
+
+        const pos = getSvgPointScreenCoords(starAnchor, 0, 0);
+
+        spawnStarSparkles(pos.x, pos.y, 48);
+
+        playSoftChime([1046.5, 1318.5, 1567.98]);
+
+      });
+
+
+
+      // Individual gift click via stationary hitbox
+
+      giftStates.forEach((g) => {
+
+        g.hitboxEl.addEventListener('click', (e) => {
+
+          e.stopPropagation();
+
+          g.isOpen = !g.isOpen;
+
+          if (g.isOpen) {
+
+            const pos = getSvgPointScreenCoords(g.el, g.openX, g.openY);
+
+            spawnGiftSnowFountain(pos.x, pos.y, 160);
+
+            playSoftChime([783.99, 987.77, 1174.66]);
+
+          }
+
+          syncGiftsButtonLabel();
+
+        });
+
+      });
+
+
+
+      // Open All / Reset Gifts button
+
+      toggleGiftsBtn.addEventListener('click', () => {
+
+        const allOpen = giftStates.every((g) => g.isOpen);
+
+        if (allOpen) {
+
+          giftStates.forEach((g) => { g.isOpen = false; });
+
+        } else {
+
+          giftStates.forEach((g, idx) => {
+
+            if (!g.isOpen) {
+
+              g.isOpen = true;
+
+              setTimeout(() => {
+
+                const pos = getSvgPointScreenCoords(g.el, g.openX, g.openY);
+
+                spawnGiftSnowFountain(pos.x, pos.y, 120);
+
+              }, idx * 70);
+
+            }
+
+          });
+
+          playSoftChime([783.99, 987.77, 1174.66, 1567.98]);
+
+        }
+
+        syncGiftsButtonLabel();
+
+      });
+
+
+
+      // Click foliage branches to shake tree
+
+      document.querySelectorAll('.branch-tier-inner').forEach((tier) => {
+
+        tier.addEventListener('click', (e) => {
+
+          e.stopPropagation();
+
+          triggerTreeShake();
+
+        });
+
+      });
+
+
+
+      shakeTreeBtn.addEventListener('click', triggerTreeShake);
+
+
+
+      snowToggleBtn.addEventListener('click', () => {
+
+        currentModeIdx = (currentModeIdx + 1) % SNOW_MODES.length;
+
+        snowModeLabel.textContent = `Snow: ${SNOW_MODES[currentModeIdx].name}`;
+
+        syncSnowCounts();
+
+      });
+
+
+
+      /* ----------------------------------------------------------
+
+         8. USER-INITIATED WEB AUDIO CHIMES
+
+         ---------------------------------------------------------- */
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+
+      const soundIcon = document.getElementById('soundIcon');
+
+      const soundLabel = document.getElementById('soundLabel');
+
+
+
+      let audioCtx = null;
+
+      let isSoundOn = false;
+
+      let melodyTimer = null;
+
+      let noteIdx = 0;
+
+
+
+      const jingleNotes = [
+
+        659.25, 659.25, 659.25,
+
+        659.25, 659.25, 659.25,
+
+        659.25, 783.99, 523.25, 587.33, 659.25,
+
+        698.46, 698.46, 698.46, 698.46,
+
+        698.46, 659.25, 659.25, 659.25,
+
+        783.99, 783.99, 698.46, 587.33, 523.25
+
+      ];
+
+
+
+      function initAudio() {
+
+        if (!audioCtx) {
+
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+
+          if (AudioCtor) audioCtx = new AudioCtor();
+
+        }
+
+        if (audioCtx && audioCtx.state === 'suspended') {
+
+          audioCtx.resume();
+
+        }
+
+      }
+
+
+
+      function playBell(freq, gainLevel = 0.055, dur = 0.65) {
+
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+
+        osc.frequency.setValueAtTime(freq, now);
+
+
+
+        gain.gain.setValueAtTime(0.0001, now);
+
+        gain.gain.exponentialRampToValueAtTime(gainLevel, now + 0.02);
+
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+
+
+        osc.connect(gain);
+
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+
+        osc.stop(now + dur);
+
+      }
+
+
+
+      function playSoftChime(notes) {
+
+        if (!isSoundOn) return;
+
+        initAudio();
+
+        notes.forEach((n, idx) => {
+
+          setTimeout(() => playBell(n, 0.055, 0.55), idx * 65);
+
+        });
+
+      }
+
+
+
+      soundToggleBtn.addEventListener('click', () => {
+
+        isSoundOn = !isSoundOn;
+
+        if (isSoundOn) {
+
+          initAudio();
+
+          soundToggleBtn.classList.add('active');
+
+          soundIcon.innerHTML = '&#128266;';
+
+          soundLabel.textContent = 'Sound On';
+
+          melodyTimer = setInterval(() => {
+
+            playBell(jingleNotes[noteIdx], 0.05, 0.72);
+
+            noteIdx = (noteIdx + 1) % jingleNotes.length;
+
+          }, 460);
+
+        } else {
+
+          soundToggleBtn.classList.remove('active');
+
+          soundIcon.innerHTML = '&#128263;';
+
+          soundLabel.textContent = 'Sound Off';
+
+          if (melodyTimer) {
+
+            clearInterval(melodyTimer);
+
+            melodyTimer = null;
+
+          }
+
+        }
+
+      });
+
+      resizeCanvases();
+
+      syncSnowCounts();
+
+      requestAnimationFrame(frame);
+
+    })();
+
+  </script>
+
+<script>
+(function(){
+  const enter=document.getElementById('enterChristmas');
+  const welcome=document.getElementById('welcomeScreen');
+  const back=document.getElementById('backWelcomeBtn');
+  enter.addEventListener('click', function(event){
+    event.preventDefault();
+    welcome.classList.add('is-hidden');
+    window.dispatchEvent(new Event('resize'));
+  });
+  back.addEventListener('click',function(){ welcome.classList.remove('is-hidden'); enter.focus(); });
+})();
+</script>
+</body>
+
+</html>
